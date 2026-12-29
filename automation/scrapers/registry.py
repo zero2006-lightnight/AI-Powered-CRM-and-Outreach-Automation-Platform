@@ -52,6 +52,7 @@ _SCRAPER_CLASS_MAP: Dict[str, Optional[Type[BaseScraper]]] = {
     "hackathons": None,    # BE-30
     "college_tpo": None,   # BE-31
     "startups": None,      # BE-32
+    "remotive": None,      # BE-79
 }
 
 
@@ -392,3 +393,9 @@ def run_scraper(
     )
     instance = scraper_cls(source_id=key, base_url=base_url)
     return instance.run()
+
+
+# Importing this module also registers the Remotive implementation.
+# The import is deliberately at the end of the registry module to keep
+# register_scraper() fully initialized before the source module calls it.
+from automation.scrapers.sources import remotive as _remotive  # noqa: E402,F401
